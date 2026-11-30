@@ -82,6 +82,11 @@ require get_template_directory() . '/inc/func-activity-passes.php';
 require get_template_directory() . '/inc/gf-zero-total.php';
 
 /**
+ * Gravity Forms 3.2+: keep Image Choices product-image fields intact (otherwise the form total stays at $0).
+ */
+require get_template_directory() . '/inc/gf-image-choices-compat.php';
+
+/**
  * Race registration experience: full-screen, one-question-at-a-time skin for race Gravity Forms (per-form configs in inc/race-registration/).
  */
 require get_template_directory() . '/inc/race-registration.php';
