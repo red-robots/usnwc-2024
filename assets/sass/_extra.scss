@@ -4524,3 +4524,27 @@ body.home {
   a { text-decoration: underline; }
   .bw-form-legal-links__sep { margin: 0 4px; }
 }
+
+/* Gravity Forms Consent fields: checkbox beside its text, with the text indented (hanging)
+   instead of the checkbox sitting on its own line above it. */
+.gform_wrapper .gfield--type-consent .ginput_container_consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0; // centers the box on the first 24px line of text
+  }
+  .gfield_consent_label {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* Submit on the consent forms: 50% larger than the site's default GF button (29.6px → ~44px tall). */
+.gform_wrapper .gform_footer:has(.bw-form-legal-links) .gform_button {
+  padding: 15px 35px 13px;
+}
