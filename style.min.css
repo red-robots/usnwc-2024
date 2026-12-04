@@ -5651,6 +5651,10 @@ body.home.scrolled .site-header .navbar .right .navlink-today.today:after,body.h
 .cards_carousel_popup_section .swiper-pagination.is-locked{display:none}
 .flexibleContentWrap .fullwdith_text_section{margin:60px 0}
 .flexibleContentWrap .carousel_fullwidth_section+.fullwdith_text_section{margin-top:0}
+.gform_wrapper .gform_footer:has(.bw-form-legal-links){-ms-flex-wrap:wrap;flex-wrap:wrap}
+.gform_wrapper .bw-form-legal-links{-webkit-box-flex:0;-ms-flex:0 0 100%;flex:0 0 100%;width:100%;margin:12px 0 0;font-size:15px;line-height:1.4}
+.gform_wrapper .bw-form-legal-links a{text-decoration:underline}
+.gform_wrapper .bw-form-legal-links .bw-form-legal-links__sep{margin:0 4px}
 body.enchilada .banner-bottom svg{fill:#fef9e7}
 body.enchilada .main-description{color:#7f7c73}
 body.enchilada #pageTabs a,body.enchilada .title-w-icon h2,body.enchilada h2.stitle,body.enchilada .stitle,body.enchilada .text-and-image-blocks .textcol .mstitle,body.enchilada .sectionTitle,body.enchilada .information-tabs-wrap{font-family:novecento-sans-narrow}

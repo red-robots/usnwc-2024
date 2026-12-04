@@ -87,6 +87,11 @@ require get_template_directory() . '/inc/gf-zero-total.php';
 require get_template_directory() . '/inc/gf-image-choices-compat.php';
 
 /**
+ * Gravity Forms: "Privacy Policy | Terms of Service" under Submit on forms with SMS consent checkboxes.
+ */
+require get_template_directory() . '/inc/gf-consent-legal-links.php';
+
+/**
  * Race registration experience: full-screen, one-question-at-a-time skin for race Gravity Forms (per-form configs in inc/race-registration/).
  */
 require get_template_directory() . '/inc/race-registration.php';

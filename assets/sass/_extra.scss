@@ -4509,3 +4509,18 @@ body.home {
     margin: 40px 0;
   }
 }
+
+/* Gravity Forms with SMS consent checkboxes: "Privacy Policy | Terms of Service" on its own
+   line under Submit (added by inc/gf-consent-legal-links.php). The GF footer is a flex row. */
+.gform_wrapper .gform_footer:has(.bw-form-legal-links) {
+  flex-wrap: wrap;
+}
+.gform_wrapper .bw-form-legal-links {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  a { text-decoration: underline; }
+  .bw-form-legal-links__sep { margin: 0 4px; }
+}
