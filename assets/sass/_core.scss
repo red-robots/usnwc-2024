@@ -16981,7 +16981,7 @@ section.visit {
     .dateToday {
       font-size: 18px;
       margin-top: 2px;
-      color: #949494;
+      color: #757575; // was #949494 (3.03:1); 4.5:1 needed
     }
   }
 }
@@ -17019,7 +17019,7 @@ section.visit {
         margin-top: 2px;
         font-size: 15px;
         font-style: italic;
-        color: #787878;
+        color: #757575; // was #787878 (4.41:1)
       }
     }
   }
@@ -17055,7 +17055,7 @@ section.visit {
             margin-top: 2px;
             font-size: 13px;
             font-style: italic;
-            color: #787878;
+            color: #757575; // was #787878 (4.41:1)
           }
         }
       }
@@ -18185,7 +18185,7 @@ body.subpage.single.single-activity {
             margin-bottom: 20px;
             .label {
               font-size: 13px;
-              color: $gray_dark;
+              color: #6d6d6d; // was $gray_dark #707070 on #f2f2f2 (4.42:1)
             }
           }
           .item {
@@ -19196,7 +19196,7 @@ body.subpage.single.single-activity {
   background-color: transparent!important;
 }
 .calendar-grid-wrapper .tribe-events-calendar-month__day--other-month .tribe-events-calendar-month__day-cell h3 time {
-  color: #acacac !important;
+  color: #757575 !important; // was #acacac (2.27:1)
 }
 .calendar-grid-wrapper .tribe-common--breakpoint-medium.tribe-events .tribe-events-calendar-month__day {
   padding-top: 25px;

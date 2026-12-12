@@ -30,3 +30,25 @@ li.v-menu-item.a11y-dismissed .mega-menu {
 	width: 1px;
 	height: 1px;
 }
+
+// Text contrast (WCAG 1.4.3): these grays were just under 4.5:1. Each is
+// darkened only as far as needed (#6d6d6d on #f2f2f2, #757575 on white).
+.section-price-ages .info .wrap .label {
+	color: #6d6d6d; // was #707070 on #f2f2f2 (4.42:1)
+}
+.group-dash-items .dash-item .desc {
+	color: #6d6d6d; // was #888 on #f2f2f2 (3.16:1)
+}
+.content-area-single .entry-title .meta span {
+	color: #757575; // was #888 on white (3.54:1)
+}
+
+// Links inside sentences were told apart from the text by color alone
+// (WCAG 1.4.1). A thin underline marks them. custom.js (a11y.js) adds
+// data-inline-link only to plain links that share a paragraph with other
+// text, so link-only lists, buttons and styled links are untouched.
+#content p a[data-inline-link] {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}

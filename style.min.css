@@ -4341,19 +4341,19 @@ section.visit .tile.full-bleed div.img{border-radius:0}
 .snapshop-wrapper{padding-top:100px}
 .snapshop-wrapper .titlediv{text-align:center;margin-block:50px}
 .snapshop-wrapper .titlediv h3{font-family:"brandon-grotesque";font-weight:500;font-size:25px;line-height:1.2;letter-spacing:.03em;text-transform:uppercase;margin:0}
-.snapshop-wrapper .titlediv .dateToday{font-size:18px;margin-top:2px;color:#949494}
+.snapshop-wrapper .titlediv .dateToday{font-size:18px;margin-top:2px;color:#757575}
 .text-centered-section.calendar-tab-section{padding-top:100px}
 .todaySnapshotInfo{border-bottom:1px solid #ccc;padding-bottom:80px}
 .todaySnapshotInfo .mobile-tab-heading{display:none;width:100%;text-align:center;-webkit-appearance:none;-moz-appearance:none;appearance:none;border:2px solid #e1e1e1;background-color:#e1e1e1;padding:10px 20px;color:#747474;text-align:center;padding:15px 30px 12px;border-radius:8px}
 .todaySnapshotInfo .mobile-tab-heading span{display:block;width:100%}
 .todaySnapshotInfo .mobile-tab-heading span.wname{font-size:20px;font-weight:500;line-height:1;color:#747474;text-transform:uppercase}
-.todaySnapshotInfo .mobile-tab-heading span.wloc{margin-top:2px;font-size:15px;font-style:italic;color:#787878}
+.todaySnapshotInfo .mobile-tab-heading span.wloc{margin-top:2px;font-size:15px;font-style:italic;color:#757575}
 .todaySnapshotInfo .location-tabs{margin:0;padding:0;list-style:none;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
 .todaySnapshotInfo .location-tabs li{padding:5px;position:relative}
 .todaySnapshotInfo .location-tabs li button{-webkit-appearance:none;-moz-appearance:none;appearance:none;border:2px solid #ececec;background-color:#ececec;color:#747474;text-align:center;padding:15px 30px 12px;border-radius:8px}
 .todaySnapshotInfo .location-tabs li button span{display:block;width:100%}
 .todaySnapshotInfo .location-tabs li button span.wname{font-size:18px;font-weight:500;line-height:1;color:#747474;text-transform:uppercase}
-.todaySnapshotInfo .location-tabs li button span.wloc{margin-top:2px;font-size:13px;font-style:italic;color:#787878}
+.todaySnapshotInfo .location-tabs li button span.wloc{margin-top:2px;font-size:13px;font-style:italic;color:#757575}
 .todaySnapshotInfo .location-tabs li.active:after{content:"";display:block;width:0;height:0;border-top:10px solid #e33333;border-left:6px solid rgba(0,0,0,0);border-right:6px solid rgba(0,0,0,0);position:absolute;left:50%;bottom:-10px;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
 .todaySnapshotInfo .location-tabs li.active button{border:2px solid #e33333;background-color:#fff;color:#000}
 .todaySnapshotInfo .location-tabs li.active button span.wname{color:#000}
@@ -4468,7 +4468,7 @@ body.subpage.single.single-activity .content-default.new-layout .intro-galleries
 body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .intro p{color:#191919;font-size:16px;line-height:1.5;text-align:left}
 body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options{border-top:1px solid #707070;margin-top:40px;padding-top:30px}
 body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options .legend{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;margin-bottom:20px}
-body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options .legend .label{font-size:13px;color:#707070}
+body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options .legend .label{font-size:13px;color:#6d6d6d}
 body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options .item{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;margin-bottom:30px}
 body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options .item .left{width:65%;text-align:left}
 body.subpage.single.single-activity .content-default.new-layout .intro-galleries .leftcol .options .item .left h2{font-family:"brandon-grotesque";font-weight:700;font-size:18px;line-height:1.2;text-transform:uppercase;margin:0 0 8px}
@@ -4603,7 +4603,7 @@ body.subpage.single.single-activity .content-default.new-layout .pass-price-opti
 .fb-static-images.count-2 figure{width:50%}
 .fb-static-images.count-2 figure:first-child{left:-3px}
 .calendar-grid-wrapper .tribe-common--breakpoint-medium.tribe-events .tribe-events-calendar-month__day-cell--mobile{display:inline-block !important;visibility:visible !important;position:absolute;top:0;left:-7px;height:auto;width:50px;background-color:rgba(0,0,0,0) !important}
-.calendar-grid-wrapper .tribe-events-calendar-month__day--other-month .tribe-events-calendar-month__day-cell h3 time{color:#acacac !important}
+.calendar-grid-wrapper .tribe-events-calendar-month__day--other-month .tribe-events-calendar-month__day-cell h3 time{color:#757575 !important}
 .calendar-grid-wrapper .tribe-common--breakpoint-medium.tribe-events .tribe-events-calendar-month__day{padding-top:25px}
 .activity-schedule-modal:not(.schedule-single){display:none}
 #customModalContainer{position:fixed;top:0;left:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,.85);padding:20px;z-index:99999999;display:none;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
@@ -5977,6 +5977,10 @@ h3.tribe-events-calendar-month-mobile-events__mobile-event-title.tribe-common-h7
 li.v-menu-item.a11y-dismissed .mega-menu{height:0 !important;-webkit-animation:none !important;animation:none !important}
 .site-header .nav-item.nav-item-today.a11y-dismissed .today-dropdown-container,.site-header .nav-item.nav-item-today.a11y-dismissed .today-dropdown{visibility:hidden !important;opacity:0 !important;pointer-events:none !important}
 .sr-only{width:1px;height:1px}
+.section-price-ages .info .wrap .label{color:#6d6d6d}
+.group-dash-items .dash-item .desc{color:#6d6d6d}
+.content-area-single .entry-title .meta span{color:#757575}
+#content p a[data-inline-link]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
 @media screen and (max-device-width:1024px){.featured-events-section{background-color:#fff}
 .featured-events-section .flexwrap{-webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start}
 .featured-events-section .postbox{width:50%;float:left}

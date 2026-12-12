@@ -246,6 +246,23 @@ jQuery(function ($) {
   nameVagueLinks();
   $(window).on('load', nameVagueLinks);
 
+  /* ---------------------------------------------------------------
+   * Links inside sentences get a thin underline (CSS keys off
+   * data-inline-link), so they aren't told apart by color alone.
+   * Paragraphs made only of links (lists of links) are left as they are.
+   * ------------------------------------------------------------- */
+  $('#content p').each(function () {
+    var $links = $(this).find('a:not([class])');
+    if (!$links.length) {
+      return;
+    }
+    var $clone = $(this).clone();
+    $clone.find('a').remove();
+    if (/[A-Za-z0-9]/.test($clone.text())) {
+      $links.attr('data-inline-link', '');
+    }
+  });
+
   // Space activates role="button" links, as it does real buttons.
   $(document).on('keydown', 'a[role="button"]', function (e) {
     if (e.key === ' ' || e.key === 'Spacebar') {
