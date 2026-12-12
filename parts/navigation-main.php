@@ -1,5 +1,7 @@
 <?php 
 $navigation = get_field('main_menu_item', 'option');
+// The menu is printed twice (desktop + mobile); the mobile copy passes id_prefix so IDs stay unique.
+$id_prefix = ( isset( $args['id_prefix'] ) ) ? $args['id_prefix'] : '';
 if($navigation) { ?>
 <nav class="new-nav-v2 desktop-navigation">
   <div class="mobileTodayLink"></div>
@@ -22,10 +24,10 @@ if($navigation) { ?>
     <li class="v-menu-item<?php if( !empty($column)){ echo ' has-children'; } ?>">
       
       <?php if ( isset($main_link['url']) ) { ?>
-        <a class="menu-link" href="<?php echo $main_link['url']; ?>" aria-controls="mega-menu-<?php echo sanitize_title($main_link['title']); ?>"><span><?php echo $main_link['title']; ?></span></a>
+        <a class="menu-link" href="<?php echo $main_link['url']; ?>"<?php if( $column ) { ?> aria-controls="<?php echo $id_prefix ?>mega-menu-<?php echo sanitize_title($main_link['title']); ?>" aria-expanded="false"<?php } ?>><span><?php echo $main_link['title']; ?></span></a>
         
         <?php if( $column ) {  $count_columns = count($column); ?>
-          <div id="mega-menu-<?php echo sanitize_title($main_link['title']); ?>" class="mega-menu"><div class="mega-menu-content count-<?php echo $count_columns ?>">
+          <div id="<?php echo $id_prefix ?>mega-menu-<?php echo sanitize_title($main_link['title']); ?>" class="mega-menu"><div class="mega-menu-content count-<?php echo $count_columns ?>">
           <?php foreach( $column as $col ) { $i++;
               $links = $col['links']; ?>
               <div class="menu-col">

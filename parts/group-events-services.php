@@ -28,7 +28,7 @@ if($services) { ?>
 
 								<div class="info">
 									<?php if ($title) { ?>
-										<h3 class="mstitle"><?php echo $title ?></h3>
+										<h3 class="mstitle" role="heading" aria-level="2"><?php echo $title ?></h3>
 									<?php } ?>
 
 									<?php if ($description) { ?>

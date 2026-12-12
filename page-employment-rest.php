@@ -57,7 +57,7 @@ endif;endif;
 								<div class="icondiv"><span style="background-image:url('<?php echo $icon1['url'];?>')"></span></div>	
 								<?php } ?>
 								<?php if ($title1) { ?>
-								<h3 class="mstitle"><?php echo $title1 ?></h3>	
+								<h3 class="mstitle" role="heading" aria-level="2"><?php echo $title1 ?></h3>	
 								<?php } ?>
 								<?php if ($text1) { ?>
 								<div class="textwrap"><?php echo $text1 ?></div>	

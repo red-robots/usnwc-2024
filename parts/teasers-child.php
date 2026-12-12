@@ -100,7 +100,7 @@ $placeholder = THEMEURI . 'images/rectangle.png';
                                     <?php foreach ($gallery as $g) { ?>
                                     <li class="sub-slide-item">
                                         <a href="<?php echo $g['url'] ?>" class="zoomPic zoom-image" data-fancybox="gallery">
-                                            <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')">
+                                            <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
                                                 <?php echo bellaworks_image( $g, 'large', array( 'alt' => '' ) ); ?>
                                             </div>
                                         </a>
@@ -161,7 +161,7 @@ $placeholder = THEMEURI . 'images/rectangle.png';
                                     <?php foreach ($gallery_w as $g) { ?>
                                     <li class="sub-slide-item">
                                         <a href="<?php echo $g['url'] ?>" class="zoomPic zoom-image" data-fancybox="gallery">
-                                            <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')">
+                                            <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
                                                 <?php echo bellaworks_image( $g, 'large', array( 'alt' => '' ) ); ?>
                                             </div>
                                         </a>

@@ -55,7 +55,7 @@ $placeholder = THEMEURI . 'images/rectangle.png';
                     <div class="inside text-center">
                       <div class="imagediv <?php echo ($single_image) ? 'hasImage':'noImage'?>">
                         <?php if ($single_image) { ?>
-                        <span class="img" style="background-image:url('<?php echo $single_image['url']?>')"></span>
+                        <span class="img" style="background-image:url('<?php echo $single_image['url']?>')"<?php echo bellaworks_bg_image_a11y( $single_image ); ?>></span>
                         <?php } ?>
                         <?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '', 'aria-hidden' => 'true', 'class' => 'placeholder' ) ); ?>
                       </div>

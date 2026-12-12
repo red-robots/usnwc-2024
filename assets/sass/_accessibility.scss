@@ -1,0 +1,32 @@
+// Accessibility fixes that change nothing visually (Dec 12, 2026 audit,
+// docs/ada-audit-2026-12-12.md). Each rule only applies to a state a mouse
+// user never sees, or to content that is already invisible.
+
+// The header search bar is 0px tall until opened, but its field and links
+// were still keyboard tab stops. Hide it from keyboard and screen readers
+// while it is closed (it still slides open as before when given .show).
+.top-search-bar:not(.show) {
+	visibility: hidden;
+}
+
+// Escape closes an open mega-menu or the Today dropdown. custom.js adds
+// .a11y-dismissed on Escape and removes it once the pointer or focus leaves.
+li.v-menu-item.a11y-dismissed .mega-menu {
+	height: 0 !important;
+	animation: none !important;
+}
+.site-header .nav-item.nav-item-today.a11y-dismissed {
+	.today-dropdown-container,
+	.today-dropdown {
+		visibility: hidden !important;
+		opacity: 0 !important;
+		pointer-events: none !important;
+	}
+}
+
+// Screen-reader-only text: some screen readers skip 0x0 elements. 1px is
+// still invisible (Bootstrap's .sr-only already clips and positions it).
+.sr-only {
+	width: 1px;
+	height: 1px;
+}

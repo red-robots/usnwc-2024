@@ -61,7 +61,7 @@ $stories_edit_link = admin_url() . 'admin.php?page=acf-options-global-options&fs
 								<div class="icon"><span style="background-image:url('<?php echo $r_icon['url'] ?>')"></span></div>
 							<?php } ?>
 
-							<h3 class="sectionTitle"><span><?php echo $r_title ?></span></h3>
+							<h3 class="sectionTitle" role="heading" aria-level="2"><span><?php echo $r_title ?></span></h3>
 
 							<?php if ($r_exceprt) { ?>
 								<div class="text"><?php echo $r_exceprt ?></div>

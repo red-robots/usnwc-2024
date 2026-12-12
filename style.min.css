@@ -5973,6 +5973,10 @@ h3.tribe-events-calendar-month-mobile-events__mobile-event-title.tribe-common-h7
 .page-template-page-winter .repeatable_sponsors_section .sponsors figure img{width:auto;height:45px}
 .page-template-page-winter #main section:last-child{padding-bottom:60px}
 .page-template-page-winter #main section:last-child.repeatable_sponsors_section{padding-top:0;padding-bottom:50px}
+.top-search-bar:not(.show){visibility:hidden}
+li.v-menu-item.a11y-dismissed .mega-menu{height:0 !important;-webkit-animation:none !important;animation:none !important}
+.site-header .nav-item.nav-item-today.a11y-dismissed .today-dropdown-container,.site-header .nav-item.nav-item-today.a11y-dismissed .today-dropdown{visibility:hidden !important;opacity:0 !important;pointer-events:none !important}
+.sr-only{width:1px;height:1px}
 @media screen and (max-device-width:1024px){.featured-events-section{background-color:#fff}
 .featured-events-section .flexwrap{-webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start}
 .featured-events-section .postbox{width:50%;float:left}

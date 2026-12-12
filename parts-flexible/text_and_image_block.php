@@ -100,7 +100,7 @@
                             <div class="titletop"><?php echo $e_title_top ?></div>
                           <?php } ?>
                           <?php if ($e_title) { ?>
-                            <h3 class="mstitle"><?php echo $e_title ?></h3>
+                            <h3 class="mstitle" role="heading" aria-level="2"><?php echo $e_title ?></h3>
                           <?php } ?>
                         </div>
                         <?php } ?>

@@ -92,6 +92,11 @@ require get_template_directory() . '/inc/gf-image-choices-compat.php';
 require get_template_directory() . '/inc/gf-consent-legal-links.php';
 
 /**
+ * Accessibility (WCAG 2.1 AA) fixes that change nothing visually: main landmark, background-image names, iframe titles, form autocomplete.
+ */
+require get_template_directory() . '/inc/accessibility.php';
+
+/**
  * Race registration experience: full-screen, one-question-at-a-time skin for race Gravity Forms (per-form configs in inc/race-registration/).
  */
 require get_template_directory() . '/inc/race-registration.php';

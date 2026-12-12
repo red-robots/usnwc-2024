@@ -24,7 +24,7 @@ if($posts) { ?>
 <section class="explore-other-stuff <?php echo $currentPostType ?>">
 	<div class="wrapper">
 		<?php if ($bottomSectionTitle) { ?>
-			<h3 class="sectionTitle"><?php echo $bottomSectionTitle ?></h3>
+			<h3 class="sectionTitle" role="heading" aria-level="2"><?php echo $bottomSectionTitle ?></h3>
 		<?php } ?>
 		
 		<div class="post-type-entries">

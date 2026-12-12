@@ -108,7 +108,7 @@ $placeholder = THEMEURI . 'images/rectangle.png';
 						<div class="loop owl-carousel owl-theme">
 						<?php foreach ($photo_gallery as $g) { ?>
 							<div class="item">
-								<div class="image" style="background-image:url('<?php echo $g['url']?>')">
+								<div class="image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
 									<?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
 								</div>
 							</div>
@@ -168,7 +168,7 @@ $placeholder = THEMEURI . 'images/rectangle.png';
                                     <?php foreach ($gallery as $g) { ?>
                                     <li class="sub-slide-item">
                                         <a href="<?php echo $g['url'] ?>" class="zoomPic zoom-image" data-fancybox="gallery">
-                                            <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')">
+                                            <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
                                                 <?php echo bellaworks_image( $g, 'large', array( 'alt' => '' ) ); ?>
                                             </div>
                                         </a>

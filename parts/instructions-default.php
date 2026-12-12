@@ -97,7 +97,7 @@ if( $galleries = get_field("gallery") ) { ?>
 		<div class="loop owl-carousel owl-theme">
 		<?php foreach ($galleries as $g) { ?>
 			<div class="item">
-				<div class="image" style="background-image:url('<?php echo $g['url']?>')">
+				<div class="image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
 					<?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
 				</div>
 			</div>

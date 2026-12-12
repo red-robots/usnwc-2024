@@ -1,4 +1,6 @@
 <?php  
+// Printed twice (desktop + mobile); the mobile copy passes id_prefix so IDs stay unique.
+$id_prefix = ( isset( $args['id_prefix'] ) ) ? $args['id_prefix'] : '';
 $secondary_links = get_field('secondary_links', 'option');
 $snapshotLink = get_field('snapshot_link', 'option');
 $branches = get_field('whitewaterLocations', 'option'); ?>
@@ -15,9 +17,9 @@ $branches = get_field('whitewaterLocations', 'option'); ?>
     <?php } ?>
   <?php } ?>
    <div class="nav-item nav-item-today">
-      <button  class="navlink navlink-today today">Today</button>
+      <button  class="navlink navlink-today today" aria-expanded="false"<?php if ($branches) { ?> aria-controls="<?php echo $id_prefix ?>today-dropdown"<?php } ?>>Today</button>
       <?php if ($branches) { ?>
-      <div class="today-dropdown-container today--dropdown">
+      <div class="today-dropdown-container today--dropdown" id="<?php echo $id_prefix ?>today-dropdown">
         <div class="today-inner">
           <div class="flexwrap">
             <div class="flexcol fx-locations">
@@ -71,13 +73,13 @@ $branches = get_field('whitewaterLocations', 'option'); ?>
                   $mobile_open = ($n==1) ? ' open':'';
                 ?>
                 <li class="info <?php echo $status ?><?php echo $is_active ?>" data-location="<?php echo $slug ?>">
-                  <button class="mobile-info-toggle" data-slug="<?php echo $slug ?>" aria-expanded="<?php echo ($n==1) ? 'true':'false' ?>" aria-controls="location--<?php echo $slug ?>">
+                  <button class="mobile-info-toggle" data-slug="<?php echo $slug ?>" aria-expanded="<?php echo ($n==1) ? 'true':'false' ?>" aria-controls="<?php echo $id_prefix ?>location--<?php echo $slug ?>">
                     <span class="name"><?php echo $name ?></span>
                     <?php if($city) { ?>
                     <span class="city"><?php echo $city ?></span>
                     <?php } ?>
                   </button>
-                  <div class="inner-info<?php echo $mobile_open ?>" id="location--<?php echo $slug ?>" <?php echo $mobile_display ?>>
+                  <div class="inner-info<?php echo $mobile_open ?>" id="<?php echo $id_prefix ?>location--<?php echo $slug ?>" <?php echo $mobile_display ?>>
                     <div class="info-trail-status">
                       <div class="tlabel">Trail Status</div>
                       <div class="tVal"><?php echo $trail_status ?></div>

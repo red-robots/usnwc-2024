@@ -36,7 +36,7 @@ if( have_rows('the_story') ): ?>
 								<div class="loop owl-carousel owl-theme">
 								<?php foreach ($new_galleries as $g) { ?>
 									<div class="item">
-										<div class="image" style="background-image:url('<?php echo $g['url']?>')">
+										<div class="image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
 											<a href="<?php echo $g['url']?>" data-fancybox class="popup-image">
 											<?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
 											</a>

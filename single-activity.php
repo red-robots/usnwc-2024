@@ -132,7 +132,7 @@ $post_type = get_post_type();
               <ul class="slides">
                 <?php foreach ($galleries as $g) { ?>
                 <li class="sub-slide-item">
-                  <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')">
+                  <div class="slide-image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
                     <?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '' ) ); ?>
                   </div>
                 </li> 
@@ -322,7 +322,7 @@ $post_type = get_post_type();
                     <div class="inside">
                       <div class="info">
                         <?php if($f_title) { ?>
-                          <h3 class="mstitle"><?php echo $f_title ?></h3>
+                          <h3 class="mstitle" role="heading" aria-level="2"><?php echo $f_title ?></h3>
                         <?php } ?>
                         <?php if($f_text || ($buttonTitle && $buttonLink) ) { ?>
                           <div class="textwrap">

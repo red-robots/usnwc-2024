@@ -75,7 +75,7 @@ if($args) {
   <section class="explore-other-stuff">
   	<div class="wrapper">
   		<?php if ($bottomSectionTitle) { ?>
-  		<h3 class="sectionTitle"><?php echo $bottomSectionTitle ?></h3>
+  		<h3 class="sectionTitle" role="heading" aria-level="2"><?php echo $bottomSectionTitle ?></h3>
   		<?php } ?>
 
   		

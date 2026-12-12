@@ -210,7 +210,7 @@ while ( have_posts() ) : the_post(); ?>
                       <div class="inside">
                         <div class="textwrap js-blocks">
                           <div class="inner-wrap">
-                            <h3 class="sectionTitle"><span><?php echo get_the_title($p_id) ?></span></h3>
+                            <h3 class="sectionTitle" role="heading" aria-level="2"><span><?php echo get_the_title($p_id) ?></span></h3>
                             <?php if ($r_text) { ?>
                             <div class="text"><?php echo $r_text ?></div>
                             <?php } ?>

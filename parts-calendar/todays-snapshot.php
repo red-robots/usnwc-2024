@@ -7,7 +7,7 @@
 <section id="todays-snapshot" class="snapshop-wrapper">
   <div class="wrapper">
     <div class="titlediv">
-      <h3>Today's Snapshot</h3>
+      <h3 role="heading" aria-level="2">Today's Snapshot</h3>
       <div class="dateToday"><?php echo wp_date('l, F d') ?></div>
     </div>
   </div>
@@ -16,7 +16,7 @@
   <?php if ( $wwlocations ) { ?>
   <div class="todaySnapshotInfo">
       <?php if ( empty($branchNameSlug) ) { ?>
-        <ul class="location-tabs">
+        <ul class="location-tabs" role="tablist">
         <?php $i=1; foreach ($wwlocations as $w) { 
           $loc = $w['locations_taxonomy'];
           $name = (isset($loc->name) && $loc->name) ? $loc->name : '';
@@ -29,7 +29,7 @@
           $is_active = ($i==1) ? ' active':'';
           $is_selected = ($i==1) ? 'true':'false';
           if($name) { ?>
-            <li class="tab<?php echo $is_active ?>">
+            <li class="tab<?php echo $is_active ?>" role="presentation">
               <button role="tab" aria-selected="<?php echo $is_selected ?>" aria-controls="tabpanel-<?php echo sanitize_title($name) ?>" id="tab-<?php echo sanitize_title($name) ?>">
                 <span class="wname"><?php echo $name ?></span>
                 <?php if ($location) { ?>

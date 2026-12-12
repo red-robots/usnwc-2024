@@ -249,7 +249,7 @@ $rectangle = THEMEURI . "images/rectangle-lg.png";
 					<div class="textcol">
 						<div class="inside">
 							<div class="info">
-								<h3 class="mstitle"><?php echo $title; ?></h3>
+								<h3 class="mstitle" role="heading" aria-level="2"><?php echo $title; ?></h3>
 								<?php if ($program_description) { ?>
 								<div class="textwrap"><?php echo $program_description; ?></div>
 								<div class="buttondiv">

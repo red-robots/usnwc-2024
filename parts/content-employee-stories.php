@@ -38,7 +38,7 @@ if( $stories->have_posts() ) { ?>
 			<div class="inside text-center">
 					<div class="imagediv hasImage">
 						<?php if ($img) { ?>
-						<span class="img" style="background-image:url('<?php echo $img[0] ?>')"></span>
+						<span class="img" style="background-image:url('<?php echo $img[0] ?>')"<?php echo bellaworks_bg_image_a11y( $thumbid ); ?>></span>
 						<?php } ?>
 						<?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '', 'aria-hidden' => 'true', 'class' => 'placeholder' ) ); ?>
 					</div>

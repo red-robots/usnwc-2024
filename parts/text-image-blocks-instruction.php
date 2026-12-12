@@ -50,7 +50,7 @@ $textImageData = get_field("textImageCol");
 						<div class="info">
 							
 							<?php if ($e_title) { ?>
-								<h3 class="mstitle"><?php echo $e_title ?></h3>
+								<h3 class="mstitle" role="heading" aria-level="2"><?php echo $e_title ?></h3>
 							<?php } ?>
 
 							<?php if ($e_text) { ?>

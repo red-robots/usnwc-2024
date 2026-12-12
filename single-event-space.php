@@ -113,7 +113,7 @@ get_header(); ?>
 					<div class="loop owl-carousel owl-theme">
 					<?php foreach ($galleries as $g) { ?>
 						<div class="item">
-							<div class="image" style="background-image:url('<?php echo $g['url']?>')">
+							<div class="image" style="background-image:url('<?php echo $g['url']?>')"<?php echo bellaworks_bg_image_a11y( $g ); ?>>
 								<?php echo bellaworks_image( $placeholder, 'large', array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
 							</div>
 						</div>
@@ -251,7 +251,7 @@ get_header(); ?>
 		<section class="explore-other-stuff">
 			<div class="wrapper">
 				<?php if ($bottomSectionTitle) { ?>
-				<h3 class="sectionTitle"><?php echo $bottomSectionTitle ?></h3>
+				<h3 class="sectionTitle" role="heading" aria-level="2"><?php echo $bottomSectionTitle ?></h3>
 				<?php } ?>
 				<div class="post-type-entries">
 					<div class="columns">

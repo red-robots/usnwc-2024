@@ -117,8 +117,8 @@ if( $template = get_page_template() ) {
 			<div class="wrapper">
 				<div class="form-wrapper">
 					<?php echo get_search_form(); ?>
-					<a href="#" id="topsearchBtn"><i class="fas fa-search"></i></a>
-					<a href="#" id="closeTopSearch"><span>Close</span></a>
+					<a href="#" id="topsearchBtn" role="button" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+					<a href="#" id="closeTopSearch" role="button" aria-label="Close search"><span>Close</span></a>
 				</div>
 			</div>
 		</div>
@@ -148,15 +148,15 @@ if( $template = get_page_template() ) {
       <a href="<?php bloginfo('url'); ?>" class="site-logo-mobile">
         <img src="<?php bloginfo('template_url'); ?>/images/logo-white.png" alt="<?php echo get_bloginfo('name') ?>" class="logo-original" />
       </a>
-      <button class="mobileMenuToggle">
-        <span class="sr-only">Mobile Navigation</span>
+      <button class="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavWrapper">
+        <span class="sr-only">Menu</span>
         <span class="bar"></span>
       </button>
     </div>
-    <div class="mobile-nav-wrapper">
+    <div class="mobile-nav-wrapper" id="mobileNavWrapper">
       <div class="mobileNav">
-        <?php get_template_part("parts/navigation-main"); ?>
-        <?php get_template_part("parts/navigation-right"); ?>
+        <?php get_template_part("parts/navigation-main", null, array( 'id_prefix' => 'mobile-' )); ?>
+        <?php get_template_part("parts/navigation-right", null, array( 'id_prefix' => 'mobile-' )); ?>
       </div>
     </div>
     <div class="mobileRedTag"></div>
@@ -180,4 +180,4 @@ if( $template = get_page_template() ) {
 	}
 	?>
 
-	<div id="content" class="site-content">
+	<div id="content" class="site-content"<?php echo function_exists( 'bellaworks_a11y_content_role' ) ? bellaworks_a11y_content_role() : ''; ?>>

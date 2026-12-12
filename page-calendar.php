@@ -45,7 +45,7 @@ get_header(); ?>
 				
         <?php if ( do_shortcode('[tribe_events]') ) { ?>
         <div class="calendar-grid-wrapper">
-          <div class="tabs-calendar-wrapper">
+          <div class="tabs-calendar-wrapper" role="tablist" aria-label="Calendar view">
             <?php $tb=1; foreach ($calendar_tabs as $key => $name) { 
               $is_tab_active = ($tb==1) ? ' active':'';
               $aria_selected = ($tb==1) ? 'true':'false';
@@ -56,7 +56,7 @@ get_header(); ?>
                 $is_tab_active = ($current_tab==$key) ? ' active' : '';
               }
               ?>
-              <div class="tabname--<?php echo $key ?>"><button role="tab" aria-selected="<?php echo $aria_selected ?>" aria-controls="<?php echo $key ?>Grid" class="tab-item<?php echo $is_tab_active?>"><?php echo $name ?></button></div>
+              <div class="tabname--<?php echo $key ?>" role="presentation"><button role="tab" aria-selected="<?php echo $aria_selected ?>" aria-controls="<?php echo $key ?>Grid" class="tab-item<?php echo $is_tab_active?>"><?php echo $name ?></button></div>
             <?php $tb++; } ?>
           </div>
 
