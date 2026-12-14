@@ -21135,6 +21135,15 @@ body.modal-open {
       padding: 30px 40px;
     }
   }
+  // Four detail columns stay on one line instead of wrapping the 4th below.
+  .details .info:first-child:nth-last-child(4),
+  .details .info:first-child:nth-last-child(4) ~ .info {
+    @media screen and (min-width: 961px) {
+      width: 25%;
+      padding-left: 25px;
+      padding-right: 25px;
+    }
+  }
 }
 
 .dining-event-details.single-dining-page {
