@@ -17,11 +17,12 @@
     $current_date = date('Y-m-d');
     $current_year = date('Y');
     if($post_type) { 
-      $per_page = 3;
+      // Adventure Dining shows every upcoming program; other post types show the next 3.
+      $per_page = ($post_type=='dining') ? 0 : 3;
       global $table_prefix, $wpdb;
       $query = "SELECT p.ID, p.post_title, p.post_parent, p.post_type FROM ".$table_prefix."posts p, ".$table_prefix."postmeta_extension ext 
                 WHERE p.ID=ext.post_id AND (p.post_parent IS NULL OR p.post_parent='') AND p.post_type='".$post_type."' AND p.post_status='publish' AND ".strtotime(date('Ymd'))." <= UNIX_TIMESTAMP(ext.end_date) 
-                ORDER BY UNIX_TIMESTAMP(ext.start_date) ASC LIMIT ".$per_page;
+                ORDER BY UNIX_TIMESTAMP(ext.start_date) ASC" . ( ($per_page > 0) ? " LIMIT ".$per_page : "" );
       $posts = $wpdb->get_results($query);
 
       // $args = array(
@@ -44,7 +45,7 @@
       // $posts = get_posts($args);
       $title_center_no_line = (isset($center_no_line) && $center_no_line) ? ' title-center-no-line':'';
       if($posts) { ?>
-      <div id="section-upcoming_events-<?php echo $ctr ?>" data-posttype="<?php echo $post_type ?>" class="repeatable-block section section-upcoming_events<?php echo $title_center_no_line ?>">
+      <div id="section-upcoming_events-<?php echo $ctr ?>" data-posttype="<?php echo $post_type ?>" class="repeatable-block section section-upcoming_events items-<?php echo count($posts) ?><?php echo $title_center_no_line ?>">
         <div class="wrapper">
           
           <?php if($section_title) { ?>

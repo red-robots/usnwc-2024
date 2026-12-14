@@ -6574,6 +6574,7 @@ body.subpage.single.single-activity .content-default.new-layout .pass-price-opti
 .activity-schedule-modal .schedule-container{padding-left:50px;padding-right:50px;padding-bottom:30px}
 .section-upcoming_events .wrapper{max-width:80vw}
 .section-upcoming_events .flexwrap .infobox{width:33.333%}
+.section-upcoming_events.items-4 .flexwrap .infobox{width:50%}
 .section-two_column_row{margin-top:90px;margin-bottom:90px}
 .section-two_column_row.last-element-section{margin-bottom:0}
 .section-two_column_row .flexwrap{min-height:520px}
@@ -6667,6 +6668,7 @@ body.page-template-page-visit section.visit .cards-row-section figure{width:25%}
 section.homepage-hero .home-info .info h1{font-size:60px}
 section.full-bleed-promo .info .words h2{font-size:100px}
 .archive-posts-wrap .entry{width:33.33%}
+.section-upcoming_events.items-4 .flexwrap .infobox{width:25%}
 .page-template-page-winter #banner{height:85vh;overflow:hidden}
 .page-template-page-winter #banner .slides-wrapper{position:relative;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
 .page-template-page-winter .repeatable_masonry_infocards .bottom-information{padding-left:30px;padding-right:30px}

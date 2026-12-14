@@ -19674,6 +19674,16 @@ body.logged-in.admin-bar #customModalContainer {
   }
 }
 
+// Four tiles (Adventure Dining): 2 x 2 instead of 3 + 1, then one row of 4 on wide screens.
+.section-upcoming_events.items-4 .flexwrap .infobox {
+  @include mid {
+    width: 50%;
+  }
+  @include xxl {
+    width: 25%;
+  }
+}
+
 .section-upcoming_events:has(.schedule-items) {
   .schedule-items {
     margin-top: 35px;
