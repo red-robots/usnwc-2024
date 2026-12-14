@@ -120,3 +120,8 @@ require get_template_directory() . '/inc/nightly-cache-purge.php';
  * Google Ads lead conversions: fire the conversion when an inquiry form shows its confirmation.
  */
 require get_template_directory() . '/inc/google-ads-conversions.php';
+
+/**
+ * Flexible content: close the gap ACF leaves when a row is disabled, so rows don't repeat or go missing.
+ */
+require get_template_directory() . '/inc/acf-disabled-layouts.php';
