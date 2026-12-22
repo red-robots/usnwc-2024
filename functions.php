@@ -122,6 +122,11 @@ require get_template_directory() . '/inc/nightly-cache-purge.php';
 require get_template_directory() . '/inc/google-ads-conversions.php';
 
 /**
+ * Save how a visitor got to the site (source, medium, campaign, landing page) with each form entry.
+ */
+require get_template_directory() . '/inc/visit-source.php';
+
+/**
  * Flexible content: close the gap ACF leaves when a row is disabled, so rows don't repeat or go missing.
  */
 require get_template_directory() . '/inc/acf-disabled-layouts.php';

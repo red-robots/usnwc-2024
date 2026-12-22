@@ -14,6 +14,11 @@
  *   Other paid forms on Form Pages (Pond Hockey, Little Learners, sound baths, vendors) aren't
  *   linked from a Race post, so they don't count.
  *
+ * Paid race registrations also go to Google Analytics as a purchase, with the race as the item.
+ * Accesso ticket sales use the same event there, so the item category "Race registration" is
+ * what tells them apart. Don't import that purchase event into Google Ads: it would count each
+ * registration twice.
+ *
  * These forms use "message" confirmations, so the event is appended to that message. A redirect
  * confirmation would skip it, so keep them on message confirmations or move the event to the
  * redirect target.
@@ -27,6 +32,11 @@
  * hand-kept list of form IDs.
  */
 const BELLAWORKS_GOOGLE_ADS_RACE_REGISTRATION = 'AW-18328166999/v73dCI-d08QdENfExqNE';
+
+/**
+ * The Google Analytics property that Bandito reports on (tag in header.php).
+ */
+const BELLAWORKS_GA_MEASUREMENT_ID = 'G-9PW6PHW0M8';
 
 /**
  * Lead forms: Gravity Forms form ID => conversion send_to.
@@ -57,7 +67,7 @@ function bellaworks_google_ads_page_key( $url ) {
 }
 
 /**
- * Pages that published Race posts send people to for registration, as page keys.
+ * Pages that published Race posts send people to for registration: page key => race title.
  *
  * @return array
  */
@@ -78,7 +88,7 @@ function bellaworks_google_ads_race_registration_pages() {
 		foreach ( $race_ids as $race_id ) {
 			$key = bellaworks_google_ads_page_key( get_post_meta( $race_id, 'registrationLink', true ) );
 			if ( $key ) {
-				$pages[ $key ] = true;
+				$pages[ $key ] = html_entity_decode( get_the_title( $race_id ), ENT_QUOTES, 'UTF-8' );
 			}
 		}
 	}
@@ -87,14 +97,15 @@ function bellaworks_google_ads_race_registration_pages() {
 }
 
 /**
- * Whether this entry was submitted on a race's registration page.
+ * The race whose registration page this entry was submitted on.
  *
  * @param array $entry The entry.
- * @return bool
+ * @return string Race title, or empty when it isn't a race registration.
  */
-function bellaworks_google_ads_is_race_registration( $entry ) {
-	$key = bellaworks_google_ads_page_key( rgar( $entry, 'source_url' ) );
-	return $key && isset( bellaworks_google_ads_race_registration_pages()[ $key ] );
+function bellaworks_google_ads_race_for_entry( $entry ) {
+	$key   = bellaworks_google_ads_page_key( rgar( $entry, 'source_url' ) );
+	$pages = bellaworks_google_ads_race_registration_pages();
+	return $key && isset( $pages[ $key ] ) ? $pages[ $key ] : '';
 }
 
 /**
@@ -116,10 +127,12 @@ function bellaworks_google_ads_conversion_confirmation( $confirmation, $form, $e
 
 	$form_id = isset( $form['id'] ) ? (int) $form['id'] : 0;
 	$leads   = bellaworks_google_ads_lead_forms();
+	$race    = bellaworks_google_ads_race_for_entry( $entry );
+	$events  = array();
 
 	if ( isset( $leads[ $form_id ] ) ) {
 		$params = array( 'send_to' => $leads[ $form_id ] );
-	} elseif ( bellaworks_google_ads_is_race_registration( $entry ) ) {
+	} elseif ( $race ) {
 		$value = (float) rgar( $entry, 'payment_amount' );
 		if ( 'Paid' !== rgar( $entry, 'payment_status' ) || $value <= 0 ) {
 			return $confirmation;
@@ -134,11 +147,31 @@ function bellaworks_google_ads_conversion_confirmation( $confirmation, $form, $e
 	}
 
 	$params['transaction_id'] = 'gf' . $form_id . '-' . rgar( $entry, 'id' );
+	$events['conversion']     = $params;
 
-	$script = sprintf(
-		'<script>if (typeof gtag === "function") { gtag("event", "conversion", %s); }</script>',
-		wp_json_encode( $params, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG )
-	);
+	if ( $race && ! isset( $leads[ $form_id ] ) ) {
+		$events['purchase'] = array(
+			'send_to'        => BELLAWORKS_GA_MEASUREMENT_ID,
+			'transaction_id' => $params['transaction_id'],
+			'value'          => $params['value'],
+			'currency'       => $params['currency'],
+			'items'          => array(
+				array(
+					'item_id'       => 'gf' . $form_id,
+					'item_name'     => $race,
+					'item_category' => 'Race registration',
+					'price'         => $params['value'],
+					'quantity'      => 1,
+				),
+			),
+		);
+	}
+
+	$script = '';
+	foreach ( $events as $name => $event ) {
+		$script .= sprintf( 'gtag("event", "%s", %s);', $name, wp_json_encode( $event, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) );
+	}
+	$script = '<script>if (typeof gtag === "function") { ' . $script . ' }</script>';
 
 	return $confirmation . $script;
 }
