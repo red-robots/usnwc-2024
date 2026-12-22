@@ -127,6 +127,11 @@ require get_template_directory() . '/inc/google-ads-conversions.php';
 require get_template_directory() . '/inc/visit-source.php';
 
 /**
+ * Daily totals of paid form entries for Bandito's Race signups report (no personal details).
+ */
+require get_template_directory() . '/inc/signup-feed.php';
+
+/**
  * Flexible content: close the gap ACF leaves when a row is disabled, so rows don't repeat or go missing.
  */
 require get_template_directory() . '/inc/acf-disabled-layouts.php';
