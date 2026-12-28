@@ -4505,6 +4505,9 @@ body.subpage.single.single-activity .content-default.new-layout .pass-price-opti
 body.subpage.single.single-activity .content-default.new-layout .pass-price-options .button{margin-top:10px}
 body.subpage.single.single-activity .content-default.new-layout .pass-price-options.full .inner:after{display:none}
 body.subpage.single.single-activity .content-default.new-layout .pass-price-options.full .info-left,body.subpage.single.single-activity .content-default.new-layout .pass-price-options.full .info-right{width:100% !important}
+body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .inner:after{display:none}
+body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .info-left,body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .info-right{width:100%;padding:40px 0;border-bottom:0}
+body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .col+.col{border-top:1px solid #ccc}
 #primary.buy-page.buy-page-new .intro-text-wrap{padding:80px 20px 90px}
 #primary.buy-page.buy-page-new .intro-text-wrap .intro-text{max-width:100%}
 #primary.buy-page.buy-page-new .access-pass-options{width:100%;float:left;padding-left:5vw;padding-right:5vw}
@@ -6598,6 +6601,8 @@ body.subpage.single.single-activity .content-default.new-layout .pass-price-opti
 }@media screen and (min-width:1025px){#primary .upcoming-posts .entry{width:33.333%}
 body.subpage.single.single-activity .content-default.new-layout .pass-price-options .info-left .price{max-width:215px;display:inline-block;text-align:right}
 body.subpage.single.single-activity .content-default.new-layout .pass-price-options .info-left .pass-item{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start}
+}@media screen and (min-width:1100px){body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .info-left,body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .info-right{width:33.3333%;padding:50px 3.5vw}
+body.subpage.single.single-activity .content-default.new-layout .pass-price-options.threecol .col+.col{border-top:0;border-left:1px solid #000}
 }@media(min-width:1200px){section.route-details .flexcol{width:25%}
 section.route-map .map-frame{height:60vh}
 .information-tabs-wrap .tabs-info ul a span.arrow:before,.information-tabs-wrap .tabs-info ul a span.arrow:after{top:14px}

@@ -150,32 +150,32 @@ $post_type = get_post_type();
       $pass_price = get_field('price');
       $single_pass_price = get_field('single_access_price');
       $monthly_access_price = get_field('monthly_access_price');
-      $reserve = get_field('reservation_data');
-      $res_title = (isset($reserve['title']) && $reserve['title']) ? $reserve['title'] : '';
-      $res_text = (isset($reserve['text']) && $reserve['text']) ? $reserve['text'] : '';
-      $res_button = (isset($reserve['button']) && $reserve['button']) ? $reserve['button'] : '';
-      $rbuttonLink = (isset($res_button['url']) && $res_button['url']) ? $res_button['url'] : '';
-      $rbuttonText = (isset($res_button['title']) && $res_button['title']) ? $res_button['title'] : '';
-      $rbuttonTarget = (isset($res_button['target']) && $res_button['target']) ? $res_button['target'] : '_blank';
       $has_price_options = array($pass_price, $single_pass_price, $monthly_access_price);
-      // echo "<pre>";
-      // print_r($reserve);
-      // echo "</pre>";
-
-      
 
       $pass_other_into = get_field('pass_other_into');
       $pass_required = get_field('is_pass_required');
       $is_pass_required = ($pass_required=='no') ? false : true;
 
-      $a_column_class = ( ($has_price_options && array_filter($has_price_options) || $pass_other_into) && $res_text ) ? 'twocol' : 'full';
+      $has_pass_column = array_filter($has_price_options) || $pass_other_into;
+
+      /* Optional columns beside the pass options. Each one shows only when its text is filled in. */
+      $info_columns = array();
+      foreach ( array('reservation_data', 'reservation_data_2') as $info_field ) {
+        $info = get_field($info_field);
+        if ( !empty($info['text']) ) {
+          $info_columns[] = $info;
+        }
+      }
+
+      $column_count = count($info_columns) + ($has_pass_column ? 1 : 0);
+      $column_classes = array(1 => 'full', 2 => 'twocol', 3 => 'threecol');
 
       $custom_buttons = get_field('pass_custom_buttons');
 
-      if( ($has_price_options && array_filter($has_price_options)) || $res_text || $pass_other_into) { ?>
-      <section id="pass-options-section" class="pass-price-options <?php echo $a_column_class ?>" data-section="Options">
+      if( $column_count ) { ?>
+      <section id="pass-options-section" class="pass-price-options <?php echo $column_classes[$column_count] ?>" data-section="Options">
         <div class="inner">
-          <?php if ( $has_price_options && array_filter($has_price_options) || $pass_other_into ) { ?>
+          <?php if ( $has_pass_column ) { ?>
           <div class="col info-left">
             <h3>PASS OPTIONS</h3>
 
@@ -260,17 +260,18 @@ $post_type = get_post_type();
           </div> 
           <?php } ?>
 
-          <?php if ($res_text) { ?>
+          <?php foreach ($info_columns as $info) { 
+            $info_button = !empty($info['button']) ? $info['button'] : array();
+          ?>
           <div class="col info-right">
-            <?php /* RESERVATIONS */ ?>
-            <?php if ($res_title) { ?>
-            <h3 style="text-transform:uppercase;"><?php echo $res_title ?></h3>
+            <?php if ( !empty($info['title']) ) { ?>
+            <h3 style="text-transform:uppercase;"><?php echo $info['title'] ?></h3>
             <?php } ?>
             <div class="text">
-              <?php echo $res_text ?>
+              <?php echo $info['text'] ?>
             </div>
-            <?php if ($rbuttonLink && $rbuttonText) { ?>
-            <a href="<?php echo $rbuttonLink ?>" target="<?php echo $rbuttonTarget ?>" class="button btn-red"><?php echo $rbuttonText ?></a>
+            <?php if ( !empty($info_button['url']) && !empty($info_button['title']) ) { ?>
+            <a href="<?php echo esc_url($info_button['url']) ?>" target="<?php echo esc_attr( !empty($info_button['target']) ? $info_button['target'] : '_blank' ) ?>" class="button btn-red"><?php echo $info_button['title'] ?></a>
             <?php } ?>
           </div> 
           <?php } ?>
